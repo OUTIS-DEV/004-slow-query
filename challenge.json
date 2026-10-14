@@ -1,0 +1,61 @@
+{
+  "id": "004-slow-query",
+  "number": "004",
+  "title": "Slow Query",
+  "summary": "The task dashboard gets slower as its data grows.",
+  "difficulty": "Intermediate",
+  "type": "Investigate",
+  "estimatedMinutes": 40,
+  "stack": [
+    "React",
+    "TypeScript",
+    "NestJS",
+    "PostgreSQL"
+  ],
+  "skills": [
+    "SQL",
+    "query-planning",
+    "indexes",
+    "performance"
+  ],
+  "status": "coming-soon",
+  "incident": "The operations dashboard takes several seconds to show blocked tasks for a selected day. It used to feel instant, and the response data is still correct.",
+  "expectedBehavior": [
+    "The task list returns the requested status and date in newest-first order.",
+    "Pagination stays bounded and reports the total matching task count.",
+    "A selective task-list query examines a small fraction of the seeded task table."
+  ],
+  "evidence": [
+    "GET /api/tasks?status=blocked&date=<selected-day>&page=1&pageSize=50",
+    "HTTP 200 · database query time: local measurement",
+    "EXPLAIN ANALYZE · actual rows removed by filter: 149,917",
+    "Rows returned: 50 · seeded tasks: 150,000"
+  ],
+  "evidenceTitle": "operations dashboard · request and query plan",
+  "mission": "Reproduce the slow filtered view, inspect the SQL and its query plan, then improve performance without changing the response contract.",
+  "hints": [
+    "Compare the number of rows returned with the number the database examines.",
+    "Use EXPLAIN (ANALYZE, BUFFERS) on the filtered query. Which plan node touches most of the task table?",
+    "Look closely at how the selected date is applied to the timestamp column. Can PostgreSQL use a normal range lookup?"
+  ],
+  "prerequisites": "You need Node.js 20+, npm, and Docker with Compose or PostgreSQL 16.",
+  "setup": [
+    {
+      "title": "Install dependencies",
+      "commands": "npm install\ncp .env.example .env"
+    },
+    {
+      "title": "Start and seed PostgreSQL",
+      "commands": "docker compose up -d\nnpm run db:setup",
+      "note": "The seed creates eight projects and 150,000 deterministic task records."
+    },
+    {
+      "title": "Run the API and dashboard",
+      "commands": "npm run api\nnpm run dev",
+      "note": "Use two terminals. The API listens on port 3001; Vite prints the dashboard URL."
+    }
+  ],
+  "investigate": "Choose a status and date in the dashboard, reproduce the delay, then compare the API timing with EXPLAIN (ANALYZE, BUFFERS) for the list query. Preserve filtering, ordering, pagination, and total-count behavior while improving the query plan.",
+  "testCommand": "npm test",
+  "verifyNote": "The starter returns correct task data, but the public performance contract intentionally fails while the selective list query scans too much of the seeded table. Functional and pagination contracts should continue to pass."
+}
