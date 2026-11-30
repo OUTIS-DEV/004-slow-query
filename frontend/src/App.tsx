@@ -75,7 +75,7 @@ function App() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="devboard home">devboard<span>.</span></a>
+        <a className="brand" href="/" aria-label="CompileFox home">compilefox<span>.</span></a>
         <span className="workspace">OPERATIONS / TASKS</span>
         <div className="profile"><span className="profile-dot" /> TEAM WORKSPACE</div>
       </header>

@@ -1,5 +1,5 @@
 {
-  "name": "devboard-slow-query",
+  "name": "compilefox-slow-query",
   "private": true,
   "version": "1.0.0",
   "scripts": {

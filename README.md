@@ -1,4 +1,4 @@
-# DevBoard — Slow Query
+# CompileFox — Slow Query
 
 The task dashboard returns the right data, but the filtered view gets slower as the task table grows. Reproduce the delay, inspect the query plan, and improve the database work without changing the API behavior.
 

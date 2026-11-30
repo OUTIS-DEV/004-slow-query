@@ -18,7 +18,7 @@
     "indexes",
     "performance"
   ],
-  "status": "coming-soon",
+  "status": "live",
   "incident": "The operations dashboard takes several seconds to show blocked tasks for a selected day. It used to feel instant, and the response data is still correct.",
   "expectedBehavior": [
     "The task list returns the requested status and date in newest-first order.",
